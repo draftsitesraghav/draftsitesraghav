@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Agency | Bhuvnesh Raghav</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; scroll-behavior:smooth; }
+    canvas { width: 100%; height: 100%; }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full backdrop-blur bg-black/40 z-50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold tracking-wide">BR WebDev</h1>
+      <ul class="hidden md:flex gap-8 text-sm">
+        <li><a href="#hero" class="hover:text-gray-300">Home</a></li>
+        <li><a href="#about" class="hover:text-gray-300">About</a></li>
+        <li><a href="#services" class="hover:text-gray-300">Services</a></li>
+        <li><a href="#reviews" class="hover:text-gray-300">Reviews</a></li>
+        <li><a href="#contact" class="hover:text-gray-300">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Canvas -->
+  <section id="hero" class="min-h-screen flex items-center justify-center px-6 relative">
+    <canvas id="heroCanvas" class="absolute inset-0"></canvas>
+    <div class="relative text-center z-10">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Modern Web Development Agency</h2>
+      <p class="text-gray-300 max-w-xl mx-auto mb-6 text-lg">We build futuristic websites that are fast, responsive and visually stunning.</p>
+      <a href="#services" class="px-6 py-3 bg-white text-black rounded-xl font-medium hover:bg-gray-300 transition">Explore Services</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 max-w-6xl mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-4">About Us</h3>
+    <p class="text-gray-300 text-lg leading-relaxed">I’m Bhuvnesh Raghav, a modern web designer & developer focused on creating clean, fast, and responsive websites for businesses. I believe in delivering premium design and smooth animations with modern JavaScript.</p>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-20 max-w-6xl mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-10">Services</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="p-6 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+        <div class="text-4xl mb-4">⚡</div>
+        <h4 class="text-xl font-semibold mb-2">Web Design</h4>
+        <p class="text-gray-400">Clean, premium UI with modern layout and animations.</p>
+      </div>
+
+      <div class="p-6 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+        <div class="text-4xl mb-4">🛠️</div>
+        <h4 class="text-xl font-semibold mb-2">Web Development</h4>
+        <p class="text-gray-400">Fast, responsive and SEO‑optimized websites.</p>
+      </div>
+
+      <div class="p-6 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+        <div class="text-4xl mb-4">🚀</div>
+        <h4 class="text-xl font-semibold mb-2">Animations</h4>
+        <p class="text-gray-400">Smooth scroll, 3D canvas animations, UI transitions.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-20 max-w-6xl mx-auto px-6">
+    <h3 class="text-3xl font-bold mb-10">Client Reviews</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white/5 rounded-xl border border-white/10">“Amazing work. The animations were super smooth!”</div>
+      <div class="p-6 bg-white/5 rounded-xl border border-white/10">“Best UI/UX I have seen for this price point.”</div>
+      <div class="p-6 bg-white/5 rounded-xl border border-white/10">“Responsive and fast—my customers love it.”</div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 text-center px-6 bg-white/5 border-t border-white/10">
+    <h3 class="text-3xl font-bold mb-6">Contact</h3>
+    <p class="text-gray-300 mb-6">Want to build a stunning website?</p>
+    <a href="https://wa.me/+91 8920419130" class="px-8 py-3 bg-green-500 rounded-xl font-semibold text-black hover:bg-green-400 transition">Whatsapp Me</a>
+  </section>
+
+  <script>
+    // Simple Futuristic Canvas Animation
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let dots = [];
+    for (let i = 0; i < 60; i++) {
+        dots.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 3 + 1,
+            speedX: (Math.random() - 0.5) * 0.5,
+            speedY: (Math.random() - 0.5) * 0.5,
+        });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'white';
+
+      dots.forEach(dot => {
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+        ctx.fill();
+        dot.x += dot.speedX;
+        dot.y += dot.speedY;
+
+        if (dot.x < 0 || dot.x > canvas.width) dot.speedX *= -1;
+        if (dot.y < 0 || dot.y > canvas.height) dot.speedY *= -1;
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>

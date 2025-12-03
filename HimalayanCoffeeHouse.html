@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Booking Hero Section</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for Hamburger -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base styles and custom utilities */
+        :root {
+            /* Define a rich chocolate color palette */
+            --color-chocolate-dark: #362922;
+            --color-chocolate-medium: #4e3a31;
+            --color-accent-light: #f59e0b; /* Amber 500 */
+        }
+
+        body {
+            font-family: "Caveat", cursive;
+            font-optical-sizing: auto;
+
+            font-style: normal;
+            background-color: var(--color-chocolate-dark);
+        }
+
+        /* --- Custom CSS for Mobile Glassmorphism Effect --- */
+
+        /* This container is used for the mobile layout only */
+        .mobile-glass-bg {
+            /* Default: not active on large screens */
+            background-image: none;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* On mobile (default small screen), apply the background image */
+        @media (max-width: 1023px) {
+            .mobile-glass-bg {
+                /* Using a placeholder image for demonstration */
+                background-image: url('/img/mobilbgimg.jpg');
+                min-height: 70vh;
+                display: flex; /* Ensure content stretches */
+                align-items: center;
+            }
+
+            /* The glass panel itself: blur and semi-transparent background */
+            .glass-panel {
+                /* Blur the background behind the element */
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px); /* Safari support */
+                /* Semi-transparent dark overlay for the glass effect */
+                background-color: rgba(30, 25, 20, 0.7); /* Dark semi-transparent brown */
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 1.5rem;
+            }
+        }
+
+        /* --- Loading Animations (Initial State) --- */
+        .animate-on-load {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth transition curve */
+        }
+
+        .animate-slide-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Style for the button hover effect */
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .logo{
+          
+          font-family: "Winky Rough", sans-serif;
+  font-optical-sizing: auto;
+  
+  font-style: normal;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class=" sticky top-0 p-4 lg:py-6 lg:px-8 bg-stone-900 shadow-xl relative z-20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo (Text) - Animation Step 1 -->
+            <a href="/" class="text-3xl font-extrabold text-amber-400 tracking-tighter animate-on-load logo" data-anim-delay="0.1">
+                Himalayan Coffee House
+            </a>
+
+            <!-- Desktop Menu - Animation Step 2 -->
+            <div class="hidden lg:flex space-x-8 text-lg font-medium text-gray-300 animate-on-load" data-anim-delay="0.2">
+                <a href="#" class="hover:text-amber-400 transition duration-300">Home</a>
+                <a href="#about" class="hover:text-amber-400 transition duration-300">About</a>
+                <a href="#menu" class="hover:text-amber-400 transition duration-300">Menu</a>
+                <a href="#contact" class="hover:text-amber-400 transition duration-300">Contact</a>
+            </div>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button id="mobile-menu-button" class="lg:hidden text-white p-2 rounded-lg transition duration-300">
+                <i data-lucide="menu" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-stone-900/95 backdrop-blur-sm z-50 transform -translate-x-full transition-transform duration-500 ease-in-out lg:hidden">
+            <div class="p-6 flex justify-end">
+                <button id="close-menu-button" class="text-white p-2 rounded-lg transition duration-300">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            <div class="flex flex-col items-center justify-center space-y-8 text-3xl font-bold text-gray-100 mt-16">
+                <a href="#" class="hover:text-amber-400 transition duration-300 cls">Home</a>
+                <a href="#about" class="hover:text-amber-400 transition duration-300 cls">About</a>
+                <a href="#menu" class="hover:text-amber-400 transition duration-300 cls">Menu</a>
+                <a href="#contact" class="hover:text-amber-400 transition duration-300 cls">Contact</a>
+                <!-- Mobile Buttons -->
+                <div class="flex flex-col space-y-4 pt-8 w-64">
+                  <a href="#bookseat" class="cls">
+                    <button class="btn-primary w-full bg-amber-500 text-stone-900 px-6 py-3 rounded-xl font-semibold text-lg cls">Book Seat</button>
+                    </a>
+                    <a href="#contact">
+                    <button class="btn-primary w-full bg-transparent border-2 border-amber-500 text-amber-500 px-6 py-3 rounded-xl font-semibold text-lg cls">Contact</button>
+                </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="min-h-screen pt-12 pb-16 lg:py-24 bg-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+
+            <!-- Mobile: Image becomes background with glass panel. Desktop: Two columns -->
+            <div class="mobile-glass-bg flex flex-col lg:flex-row items-center lg:justify-between h-full rounded-2xl overflow-hidden ">
+
+                <!-- Left Column (Text Content) -->
+                <div class="lg:w-1/2 p-6 lg:p-12 z-10 w-full glass-panel lg:bg-stone-800 lg:backdrop-filter-none lg:border-none">
+
+                    <!-- Content Elements with Sequential Animations -->
+
+                    <h2 class="text-xl font-medium text-amber-400 uppercase tracking-widest mb-3 animate-on-load" data-anim-delay="0.4">
+                        <i data-lucide="coffee" class="inline w-5 h-5 mr-2"></i>
+                        The Premier Spot
+                    </h2>
+
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-white mb-4 animate-on-load" data-anim-delay="0.6">
+                        Experience the Finest Blends
+                    </h1>
+
+                    <p class="text-lg text-gray-300 leading-relaxed mb-8 max-w-lg animate-on-load" data-anim-delay="0.8">
+                        Join us for an unforgettable evening of hand-crafted coffee, delightful pastries, and a truly comfortable atmosphere.
+                    </p>
+
+                    <!-- Buttons -->
+                    <div class="flex space-x-4 animate-on-load" data-anim-delay="1.0">
+                       <a href="#bookseat">
+                      <button class="btn-primary bg-amber-500 text-stone-800 px-6 py-3 rounded-full font-bold text-lg hover:bg-amber-400 transition duration-300 shadow-xl">
+                            Book Seat
+                        </button>
+                        </a>
+                        <button class="btn-primary bg-transparent border-2 border-amber-500 text-amber-500 px-6 py-3 rounded-full font-bold text-lg hover:bg-amber-500 hover:text-stone-900 transition duration-300">
+                            Contact
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Right Column (Image - Desktop Only) -->
+                <div class="hidden lg:block lg:w-1/2 h-full animate-on-load" data-anim-delay="0.4">
+                    <!-- Image container - Hidden on mobile, visible on desktop -->
+                    <img src="/img/heroimg.png"
+                         alt="A high-quality image of coffee preparation or a lounge area."
+                         class="w-full h-full object-cover rounded-tr-2xl rounded-br-2xl transition duration-700 ease-in-out transform scale-105 hover:scale-100"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1000x800/4e3a31/FFFFFF?text=Placeholder+Image';"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!--About section-->
+
+      <!-- About Section Content -->
+    <section class="min-h-screen flex items-center py-20 lg:py-32 bg-stone-900" id="about">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- About Content with Adjusted Sequential Animations -->
+
+            <h2 class="text-lg font-semibold text-amber-500 uppercase tracking-wider mb-2 animate-on-load" data-anim-delay="0.1">
+                <i data-lucide="sparkles" class="inline w-5 h-5 mr-2"></i>
+                Our Story
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold text-white mb-6 animate-on-load" data-anim-delay="0.3">
+                More Than Just a Coffee Shop
+            </h3>
+
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed animate-on-load" data-anim-delay="0.5">
+                Established in 2015, Himalayan Coffee House was founded on the simple idea that a perfect cup of coffee is the foundation for great conversation and community. We meticulously source our beans globally and roast them in-house to ensure unparalleled quality and flavor. Every detail is crafted to provide a truly exceptional and comfortable experience for our patrons.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4 animate-on-load" data-anim-delay="0.7">
+                <a href="#" class="btn-primary bg-amber-500 text-stone-900 px-8 py-3 rounded-full font-bold hover:bg-amber-400 transition duration-300 shadow-xl">
+                    See Our Mission
+                </a>
+                <a href="#" class="btn-primary bg-transparent border-2 border-gray-400 text-gray-300 px-8 py-3 rounded-full font-bold hover:border-amber-500 hover:text-amber-500 transition duration-300">
+                    Meet the Team
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+     <!-- Menu Section -->
+    <section class="py-20 lg:py-32 bg-stone-800" id="menu">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <h2 class="text-lg font-semibold text-amber-500 uppercase tracking-wider mb-2 text-center animate-on-load" data-anim-delay="1.0">
+                <i data-lucide="book-open" class="inline w-5 h-5 mr-2"></i>
+                The Menu
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold text-white mb-16 text-center animate-on-load" data-anim-delay="1.2">
+                Our Signature Selection
+            </h3>
+
+            <!-- Menu Grid - 3 Columns on LG, 2 on MD, 1 on Mobile -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Menu Card 1: Classic Espresso -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="1.4">
+                    <img src="https://i.pinimg.com/736x/f0/65/5f/f0655f2737da76be9b4ac435c65e3d9b.jpg" alt="Classic Espresso" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Classic Espresso</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$3.50</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">A rich, concentrated shot, meticulously pulled for a pure coffee experience.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Card 2: Velvet Latte -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="1.6">
+                    <img src="https://i.pinimg.com/1200x/81/df/f9/81dff9731280455b1b0013b6f97dd1a3.jpg" alt="Velvet Latte" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Velvet Latte</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$5.00</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">Silky steamed milk meets smooth espresso, crowned with perfect foam art.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Card 3: Dark Chocolate Mocha -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="1.8">
+                    <img src="https://i.pinimg.com/1200x/f1/4e/70/f14e7007806beed9f34ff9cf733e5e52.jpg" alt="Dark Chocolate Mocha" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Dark Chocolate Mocha</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$5.50</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">Rich cocoa, fresh espresso, and whipped cream. Pure indulgence.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Card 4: Cold Brew Signature -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="2.0">
+                    <img src="https://i.pinimg.com/1200x/d1/0e/53/d10e5308013309b6a8fe5202cdd46a0a.jpg" alt="Cold Brew Signature" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Cold Brew Signature</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$4.50</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">24-hour steeped coffee, smooth, low acid, and incredibly refreshing.</p>
+                    </div>
+                </div>
+                
+                <!-- Menu Card 5: Almond Croissant -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="2.2">
+                    <img src="https://i.pinimg.com/1200x/14/f6/fb/14f6fb44bb33384e34c8a126f55a3c17.jpg" alt="Almond Croissant" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Almond Croissant</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$4.00</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">Flaky pastry filled with rich almond paste, baked to golden perfection.</p>
+                    </div>
+                </div>
+                
+                <!-- Menu Card 6: Seasonal Herbal Tea -->
+                <div class="menu-card bg-stone-700 rounded-xl overflow-hidden shadow-2xl transition duration-500 hover:shadow-amber-500/30 transform hover:scale-[1.02] animate-on-load" data-anim-delay="2.4">
+                    <img src="https://i.pinimg.com/1200x/26/62/f4/2662f4da7c2dead31c12b3bf6bcdfb17.jpg" alt="Herbal Tea Selection" class="w-full h-48 object-cover object-center transition duration-500 hover:opacity-80">
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="text-2xl font-bold text-white">Seasonal Herbal Tea</h4>
+                            <span class="text-xl font-extrabold text-amber-500">$3.00</span>
+                        </div>
+                        <p class="text-gray-300 text-sm">Our rotating selection of single-estate herbal and black teas.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+     <!-- Reservation/Booking Section (Delays: 2.7 - 3.5) -->
+    <section class="py-20 lg:py-32 bg-stone-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <h2 class="text-lg font-semibold text-amber-500 uppercase tracking-wider mb-2 text-center animate-on-load" data-anim-delay="2.7" id="bookseat">
+                <i data-lucide="calendar-check" class="inline w-5 h-5 mr-2"></i>
+                Make a Reservation
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold text-white mb-12 text-center animate-on-load" data-anim-delay="2.9">
+                Book Your Table
+            </h3>
+
+            <!-- Content Grid: Form (Left) and Image (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Column: Booking Form -->
+                <div class="mobile-glass-bg-booking rounded-xl shadow-2xl animate-on-load" data-anim-delay="3.1">
+                    <div class="p-6 lg:p-10 glass-panel-booking lg:bg-stone-800 lg:backdrop-filter-none lg:border-none lg:rounded-xl">
+                        <h4 class="text-3xl font-bold text-white mb-2">Secure Your Spot</h4>
+                        <p class="text-gray-300 mb-6">Fill out the details below, and we'll confirm your reservation instantly.</p>
+
+                        <form class="space-y-4">
+                            <!-- Name and Date -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" placeholder="Full Name" required 
+                                       class="w-full p-3 rounded-lg bg-stone-700 border border-stone-600 text-gray-100 placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 transition duration-300">
+                                <input type="date" required 
+                                       class="w-full p-3 rounded-lg bg-stone-700 border border-stone-600 text-gray-100 placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 transition duration-300 appearance-none">
+                            </div>
+
+                            <!-- Time and Guests -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="time" placeholder="Time" required 
+                                       class="w-full p-3 rounded-lg bg-stone-700 border border-stone-600 text-gray-100 placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 transition duration-300 appearance-none">
+                                <select required 
+                                        class="w-full p-3 rounded-lg bg-stone-700 border border-stone-600 text-gray-100 placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 transition duration-300 appearance-none">
+                                    <option value="" disabled selected>Select Guests</option>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4+">4+ People</option>
+                                </select>
+                            </div>
+
+                            <!-- Email/Phone -->
+                            <input type="email" placeholder="Email or Phone Number" required
+                                   class="w-full p-3 rounded-lg bg-stone-700 border border-stone-600 text-gray-100 placeholder-gray-400 focus:ring-amber-500 focus:border-amber-500 transition duration-300">
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-primary w-full bg-amber-500 text-stone-900 px-8 py-3 rounded-full font-bold text-lg hover:bg-amber-400 transition duration-300 shadow-xl mt-6">
+                                Confirm Reservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Column: Image (Desktop Only) -->
+                <div class="hidden lg:block h-full animate-on-load" data-anim-delay="3.3">
+                    <img src="https://i.pinimg.com/1200x/5f/e6/15/5fe6154af0ac26d0c3908069fb4ea738.jpg"
+                         alt="Elegant coffee shop interior and seating area."
+                         class="w-full h-full object-cover rounded-xl shadow-2xl transition duration-500 transform hover:scale-[1.01]"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/4e3a31/FFFFFF?text=Placeholder+Image';"
+                    >
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+     <!-- Contact Section (Delays: 3.7 - 4.3) -->
+    <section class="py-20 lg:py-32 bg-stone-800" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <h2 class="text-lg font-semibold text-amber-500 uppercase tracking-wider mb-2 text-center animate-on-load" data-anim-delay="3.7">
+                <i data-lucide="mail" class="inline w-5 h-5 mr-2"></i>
+                Get in Touch
+            </h2>
+
+            <h3 class="text-4xl md:text-5xl font-extrabold text-white mb-12 text-center animate-on-load" data-anim-delay="3.9">
+                Find Us & Say Hello
+            </h3>
+
+            <!-- Content Grid: Image (Left) and Details (Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                
+                <!-- Left Column: Image/Visual -->
+                <div class="h-96 lg:h-auto animate-on-load" data-anim-delay="4.1">
+                    <img src="img/contactimg.png"
+                         alt="A welcoming front door of the coffee shop."
+                         class="w-full h-full object-cover rounded-xl  transition duration-500"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/3e332c/F59E0B?text=Contact+Placeholder';"
+                    >
+                </div>
+
+                <!-- Right Column: Contact Details -->
+                <div class="flex flex-col justify-center space-y-8 p-6 lg:p-0 animate-on-load" data-anim-delay="4.3">
+                    
+                    <!-- 1. Address Block -->
+                    <div class="contact-info-block p-4 rounded-xl border border-stone-700 bg-stone-700/50 shadow-md">
+                        <div class="flex items-start space-x-4 mb-2">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-amber-500 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Our Location</h4>
+                                <p class="text-gray-300">Himalayan Coffee House 201,2nd Floor, Elite Mart, Sector 77, Noida, Uttar Pradesh 201316</p>
+                            </div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/owNQXLyr7tivzgEc8" target="_blank" class="btn-primary inline-flex items-center mt-3 bg-amber-500 text-stone-900 px-5 py-2 rounded-full font-semibold text-sm hover:bg-amber-400 transition duration-300">
+                            <i data-lucide="external-link" class="w-4 h-4 mr-2"></i>
+                            See Directions on Map
+                        </a>
+                    </div>
+                    
+                    <!-- 2. Phone Block -->
+                    <div class="contact-info-block p-4 rounded-xl border border-stone-700 bg-stone-700/50 shadow-md">
+                        <div class="flex items-start space-x-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-amber-500 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="text-xl font-bold text-white mb-1">Call Us</h4>
+                                <p class="text-gray-300">+91 8595912205</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Social Media Block -->
+                    <div class="contact-info-block p-4 rounded-xl border border-stone-700 bg-stone-700/50 shadow-md">
+                        <h4 class="text-xl font-bold text-white mb-3">Connect With Us</h4>
+                        <div class="flex space-x-6">
+                            <a href="#" aria-label="Instagram" class="text-gray-400 hover:text-amber-500 transition duration-300 transform hover:scale-110">
+                                <i data-lucide="instagram" class="w-8 h-8"></i>
+                            </a>
+                            <a href="#" aria-label="Facebook" class="text-gray-400 hover:text-amber-500 transition duration-300 transform hover:scale-110">
+                                <i data-lucide="facebook" class="w-8 h-8"></i>
+                            </a>
+                            <a href="#" aria-label="Twitter" class="text-gray-400 hover:text-amber-500 transition duration-300 transform hover:scale-110">
+                                <i data-lucide="twitter" class="w-8 h-8"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section (Delays: 4.5) -->
+    <footer class="bg-stone-900 py-8 border-t border-stone-700/50 animate-on-load" data-anim-delay="4.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-500">
+                &copy; <span id="current-year"></span> Himalayan Coffee House All rights reserved. | Crafted with passion.
+            </p>
+            <div class="mt-2 text-xs text-gray-600">
+                <a href="#" class="hover:text-amber-500 transition">Privacy Policy</a>
+                <span class="mx-2">|</span>
+                <a href="#" class="hover:text-amber-500 transition">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- Hamburger Menu Logic ---
+        const menuButton = document.getElementById('mobile-menu-button');
+        const closeButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const cls = document.querySelectorAll('.cls')
+
+        cls.forEach((el) => {
+    el.addEventListener('click', () => {
+        mobileMenu.classList.add('-translate-x-full');
+        document.body.style.overflow = ''; // Re-enable scrolling
+    });
+});
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('-translate-x-full');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        });
+
+        closeButton.addEventListener('click', () => {
+            mobileMenu.classList.add('-translate-x-full');
+            document.body.style.overflow = ''; // Re-enable scrolling
+        });
+
+        // --- Loading Animation Logic (Slide Up & Fade In) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-on-load');
+
+            elements.forEach(el => {
+                const delay = parseFloat(el.getAttribute('data-anim-delay')) || 0;
+                setTimeout(() => {
+                    el.classList.add('animate-slide-in');
+                }, delay * 1000); // Convert seconds to milliseconds
+            });
+        });
+    </script>
+</body>
+</html>
